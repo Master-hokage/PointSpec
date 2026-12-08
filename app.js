@@ -117,7 +117,9 @@ const customAiInput = document.querySelector("#custom-ai");
 const formatSelect = document.querySelector("#format");
 const lengthSelect = document.querySelector("#length");
 const scopeLockInput = document.querySelector("#scope-lock-toggle");
+const scopeLockPanel = document.querySelector("#scope-lock-panel");
 const scopeLockTitle = document.querySelector("#scope-lock-title");
+const scopeLockDescription = document.querySelector("#scope-lock-description");
 const scopeLockState = document.querySelector("#scope-lock-state");
 const promptText = document.querySelector("#prompt-text");
 const promptNote = document.querySelector("#prompt-note");
@@ -475,7 +477,11 @@ function syncCustomAi() {
 
 function syncScopeLock() {
   const isEnabled = scopeLockInput.checked;
+  scopeLockPanel.classList.toggle("is-off", !isEnabled);
   scopeLockTitle.textContent = `Scope lock is ${isEnabled ? "on" : "off"}`;
+  scopeLockDescription.textContent = isEnabled
+    ? "Keep responses focused on your request."
+    : "No scope instruction will be added to the prompt.";
   scopeLockState.textContent = isEnabled ? "ON" : "OFF";
 }
 
