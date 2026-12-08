@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f2f2f2">
+    <meta name="description" content="Build precise AI prompts with PointSpec.">
+    <title>PointSpec</title>
+    <link rel="icon" type="image/x-icon" href="./pointspec.ico?v=2">
+    <link rel="icon" type="image/png" sizes="192x192" href="./pointspec-192.png?v=2">
+    <link rel="apple-touch-icon" href="./pointspec-192.png?v=2">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="brand-block">
+          <a class="brand" href="#" aria-label="PointSpec home">
+            <img class="brand-mark" src="./pointspec-192.png?v=2" alt="" aria-hidden="true">
+            <span>PointSpec</span>
+          </a>
+          <p class="tagline">Turn a rough brief into a clear, model-ready prompt.</p>
+        </div>
+        <div class="model-picker">
+          <label for="ai-target">MODEL</label>
+          <div class="model-fields">
+            <div class="select-wrap">
+              <select id="ai-target" name="ai-target" aria-label="Choose an AI model">
+              </select>
+              <span class="select-chevron" aria-hidden="true">⌄</span>
+            </div>
+            <input class="custom-ai-input" id="custom-ai" type="text" maxlength="60" placeholder="Enter model name" aria-label="Other model name" hidden>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="builder" aria-label="Prompt builder">
+          <div class="builder-main">
+            <div class="section-heading">
+              <div>
+                <span class="step-label">YOUR BRIEF</span>
+                <h2>Write your prompt</h2>
+              </div>
+              <button class="sample-button" id="sample-button" type="button"><span aria-hidden="true">✳</span> Example</button>
+            </div>
+
+            <form id="prompt-form">
+              <div class="field template-field">
+                <div class="field-heading">
+                  <label for="template">Starter template</label>
+                  <span class="field-hint">REPLACES BRIEF</span>
+                </div>
+                <div class="select-wrap">
+                  <select id="template" name="template" aria-label="Choose a starter template">
+                    <option value="">Choose a starter…</option>
+                  </select>
+                  <span class="select-chevron" aria-hidden="true">⌄</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-heading">
+                  <label for="request">What do you want the AI to do?</label>
+                  <span class="required-label">REQUIRED</span>
+                </div>
+                <textarea id="request" name="request" rows="4" maxlength="1600" placeholder="Be direct. For example: Explain how a REST API works to a beginner in under 200 words." required></textarea>
+                <div class="field-footer">
+                  <span class="char-count" id="request-count">0 / 1600</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-heading">
+                  <label for="context">Useful context <span class="optional-label">OPTIONAL</span></label>
+                </div>
+                <textarea id="context" name="context" rows="2" maxlength="800" placeholder="Only details the AI needs to answer this request."></textarea>
+                <div class="field-footer">
+                  <span class="char-count" id="context-count">0 / 800</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-heading">
+                  <label for="requirements">Must-have details <span class="optional-label">OPTIONAL</span></label>
+                  <span class="field-hint">ONE PER LINE</span>
+                </div>
+                <textarea id="requirements" name="requirements" rows="3" maxlength="800" placeholder="Add only details you specifically want included&#10;Use one line for each"></textarea>
+                <div class="field-footer">
+                  <span class="char-count" id="requirements-count">0 / 800</span>
+                </div>
+              </div>
+
+              <div class="brief-options-grid">
+                <div class="field">
+                  <div class="field-heading">
+                    <label for="tone">Tone <span class="optional-label">OPTIONAL</span></label>
+                  </div>
+                  <input class="text-option" id="tone" name="tone" type="text" placeholder="e.g., warm and professional">
+                </div>
+                <div class="field">
+                  <div class="field-heading">
+                    <label for="audience">Audience <span class="optional-label">OPTIONAL</span></label>
+                  </div>
+                  <input class="text-option" id="audience" name="audience" type="text" placeholder="e.g., new team members">
+                </div>
+                <div class="field">
+                  <div class="field-heading">
+                    <label for="length">Length <span class="optional-label">OPTIONAL</span></label>
+                  </div>
+                  <div class="select-wrap">
+                    <select id="length" name="length">
+                      <option value="">Let the AI choose</option>
+                      <option value="short">Short</option>
+                      <option value="medium">Medium</option>
+                      <option value="long">Long</option>
+                    </select>
+                    <span class="select-chevron" aria-hidden="true">⌄</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <div class="field-heading">
+                    <label for="format">Response format</label>
+                  </div>
+                  <div class="select-wrap">
+                    <select id="format" name="format">
+                      <option value="">Let the AI choose</option>
+                      <option value="Use a concise, plain-language response.">Concise answer</option>
+                      <option value="Use numbered steps, and include only steps needed to fulfill the request.">Numbered steps</option>
+                      <option value="Return only the requested code, with no extra explanation.">Code only</option>
+                      <option value="Return valid JSON only, matching the request. Do not add keys that were not requested.">JSON only</option>
+                      <option value="Present the response as a table, using only columns needed for the request.">Table</option>
+                      <option value="Summarize the key points in concise bullet points.">Bullet summary</option>
+                      <option value="Format the response as an email with an appropriate subject line and sign-off.">Email</option>
+                      <option value="Write a clear step-by-step guide with only the steps needed to fulfill the request.">Step-by-step guide</option>
+                    </select>
+                    <span class="select-chevron" aria-hidden="true">⌄</span>
+                  </div>
+                </div>
+              </div>
+            </form>
+
+            <div class="scope-lock">
+              <div class="lock-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none"><rect x="4" y="8.5" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 8.5V6a3.5 3.5 0 0 1 7 0v2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="12.5" r="1" fill="currentColor"/></svg>
+              </div>
+              <div class="scope-copy">
+                <strong id="scope-lock-title">Scope lock is on</strong>
+                <span>Keep responses focused on your request.</span>
+              </div>
+              <span class="lock-state"><span></span><span id="scope-lock-state">ON</span></span>
+              <label class="scope-toggle">
+                <input id="scope-lock-toggle" type="checkbox" aria-label="Include scope lock in the prompt" checked>
+                <span class="scope-toggle-track" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <section class="history-panel" aria-labelledby="history-title">
+              <div class="history-heading">
+                <h3 id="history-title">Saved briefs</h3>
+                <button class="save-brief-button" id="save-brief-button" type="button" disabled>Save brief</button>
+              </div>
+              <p class="history-status" id="history-status" role="status" aria-live="polite" hidden></p>
+              <p class="history-empty" id="history-empty">Your saved briefs will appear here.</p>
+              <ul class="history-list" id="history-list" aria-label="Saved brief history"></ul>
+            </section>
+          </div>
+
+          <aside class="preview-panel" aria-labelledby="preview-title">
+            <div class="preview-top">
+              <div>
+                <span class="step-label">PREVIEW</span>
+                <h2 id="preview-title">Your prompt</h2>
+              </div>
+            </div>
+            <div class="preview-meta">
+              <span class="target-icon" id="target-icon">✳</span>
+              <span id="target-label">For ChatGPT</span>
+              <span class="meta-divider"></span>
+              <span id="format-label">Flexible format</span>
+            </div>
+            <div class="prompt-output" id="prompt-output" aria-live="polite">
+              <div class="preview-example-label" id="preview-example-label">EXAMPLE PROMPT</div>
+              <pre id="prompt-text"></pre>
+            </div>
+            <p class="prompt-note" id="prompt-note" hidden></p>
+            <div class="preview-footer">
+              <span class="output-count" id="output-count">0 words</span>
+              <button class="copy-button" id="copy-button" type="button" disabled>
+                <svg class="copy-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="9" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M12.5 7V5.5A1.5 1.5 0 0 0 11 4H5.5A1.5 1.5 0 0 0 4 5.5V12a1.5 1.5 0 0 0 1.5 1.5H7" stroke="currentColor" stroke-width="1.5"/></svg>
+                <span id="copy-label">Copy prompt</span>
+              </button>
+            </div>
+            <p class="privacy-note"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M5 7V5a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg> Your brief stays on this PC. Nothing is sent to an API.</p>
+          </aside>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
