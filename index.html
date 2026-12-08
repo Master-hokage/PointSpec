@@ -15,13 +15,10 @@
   <body>
     <div class="page-shell">
       <header class="topbar">
-        <div class="brand-block">
-          <a class="brand" href="#" aria-label="PointSpec home">
-            <img class="brand-mark" src="./pointspec-192.png?v=2" alt="" aria-hidden="true">
-            <span>PointSpec</span>
-          </a>
-          <p class="tagline">Turn a rough brief into a clear, model-ready prompt.</p>
-        </div>
+        <a class="brand" href="#" aria-label="PointSpec home">
+          <img class="brand-mark" src="./pointspec-192.png?v=2" alt="" aria-hidden="true">
+          <span>PointSpec</span>
+        </a>
         <div class="model-picker">
           <label for="ai-target">MODEL</label>
           <div class="model-fields">
@@ -141,15 +138,15 @@
               </div>
             </form>
 
-            <div class="scope-lock">
+            <div class="scope-lock" id="scope-lock-panel">
               <div class="lock-icon" aria-hidden="true">
                 <svg viewBox="0 0 20 20" fill="none"><rect x="4" y="8.5" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 8.5V6a3.5 3.5 0 0 1 7 0v2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="12.5" r="1" fill="currentColor"/></svg>
               </div>
               <div class="scope-copy">
                 <strong id="scope-lock-title">Scope lock is on</strong>
-                <span>Keep responses focused on your request.</span>
+                <span id="scope-lock-description">Keep responses focused on your request.</span>
               </div>
-              <span class="lock-state"><span></span><span id="scope-lock-state">ON</span></span>
+              <span class="lock-state"><span class="lock-indicator"></span><span id="scope-lock-state">ON</span></span>
               <label class="scope-toggle">
                 <input id="scope-lock-toggle" type="checkbox" aria-label="Include scope lock in the prompt" checked>
                 <span class="scope-toggle-track" aria-hidden="true"></span>
