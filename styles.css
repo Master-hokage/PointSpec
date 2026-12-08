@@ -76,7 +76,7 @@ button, a, select { -webkit-tap-highlight-color: transparent; }
 }
 .model-fields select:hover { border-color: #aaa; }
 .model-fields select:focus-visible { outline: 3px solid rgba(23, 23, 23, .15); outline-offset: 2px; border-color: #555; }
-.model-fields .select-chevron { top: 11px; right: 13px; font-size: 18px; }
+.model-fields .select-chevron { top: 50%; right: 13px; font-size: 18px; transform: translateY(-50%); }
 .model-fields .custom-ai-input { margin-top: 7px; }
 
 main { padding-top: 20px; }
