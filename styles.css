@@ -76,7 +76,27 @@ button, a, select { -webkit-tap-highlight-color: transparent; }
 }
 .model-fields select:hover { border-color: #aaa; }
 .model-fields select:focus-visible { outline: 3px solid rgba(23, 23, 23, .15); outline-offset: 2px; border-color: #555; }
-.model-fields .select-chevron { top: 50%; right: 13px; font-size: 18px; transform: translateY(-50%); }
+.model-fields .select-chevron {
+  top: 50%;
+  right: 13px;
+  width: 12px;
+  height: 12px;
+  color: transparent;
+  font-size: 0;
+  line-height: 0;
+  transform: translateY(-50%);
+}
+.model-fields .select-chevron::after {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid #666;
+  border-bottom: 1.5px solid #666;
+  content: "";
+  transform: rotate(45deg);
+}
 .model-fields .custom-ai-input { margin-top: 7px; }
 
 main { padding-top: 20px; }
